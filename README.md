@@ -1,9 +1,19 @@
-# Une équipe d'agents IA qui rend des comptes
+<img alt="Équipe d'agents : je dirige, ils exécutent, je valide" src="images/banniere.webp" width="100%">
 
-Des agents IA vont vite, mais ils oublient, se contredisent et disent parfois « c'est fait » alors que non.
-Ce dépôt montre, en petit, comment je les encadre : **une mémoire commune, des limites écrites, et un gardien qui bloque ce qui n'est pas prouvé.**
+# 🎼 Diriger une équipe d'agents IA
 
-> Projet de démonstration. L'exemple (une boulangerie) est inventé.
+Des agents IA vont vite. Mais ils oublient, se contredisent, et disent parfois « c'est fait » alors que non.
+
+**Il leur faut un chef d'orchestre.** Ce dépôt montre ma méthode en modèle réduit : je donne les rôles et les limites, les agents travaillent, un gardien vérifie les preuves, et je garde la décision.
+
+> Projet de démonstration. L'exemple, une boulangerie, est inventé.
+
+## Le trajet d'une tâche
+
+<picture>
+  <source media="(max-width: 600px)" srcset="images/trajet-tache-telephone.webp">
+  <img alt="Le trajet d'une tâche : je conçois et je distribue, les agents lisent la mémoire commune et travaillent, le gardien cherche la preuve. Sans preuve, retour aux agents. Avec la preuve, je vérifie, je décide et la mémoire est mise à jour" src="images/trajet-tache.webp" width="100%">
+</picture>
 
 ## Essayer en 30 secondes
 
@@ -16,18 +26,19 @@ python3 gardien.py exemples/casse
 
 Le premier dossier passe. Le second contient une erreur de chaque sorte, et le gardien les trouve toutes.
 
-## Comment ça marche
+## Ce que le gardien bloque
 
-```mermaid
-flowchart LR
-  H[Humain : cadre et décide] --> M[(Mémoire commune)]
-  M --> A[Agents : un rôle, des limites]
-  A --> G{Gardien}
-  G -- prouvé --> M
-  G -- pas prouvé --> A
-```
+| Contrôle | Problème évité |
+|---|---|
+| 🔗 Liens | Un fichier annoncé qui n'existe pas |
+| 🪪 Fiches d'agents | Un agent sans limites écrites |
+| 📎 Preuves | Une tâche « faite » sans preuve |
+| 📏 État | Un résumé qui devient un roman |
+| 📬 Relais | Un message sans destinataire ou sans statut |
 
-| Fichier | À quoi il sert |
+## Dans le dossier
+
+| Élément | À quoi il sert |
 |---|---|
 | `ETAT.md` | Où on en est. Lu en premier, donc court |
 | `TACHES.md` | Une tâche cochée pointe vers sa preuve |
@@ -35,25 +46,23 @@ flowchart LR
 | `relais/` | Les messages entre agents |
 | `gardien.py` | Les cinq contrôles |
 
-## Les cinq contrôles
-
-| Contrôle | Ce qu'il bloque |
-|---|---|
-| Liens | Un fichier annoncé qui n'existe pas |
-| Fiches d'agents | Un agent sans limites écrites |
-| Preuves | Une tâche « faite » sans preuve |
-| État | Un résumé qui devient un roman |
-| Relais | Un message sans destinataire ou sans statut |
-
 ## Ses limites
 
-- Le gardien vérifie qu'une preuve **existe**, pas qu'elle est **bonne**. Ça, c'est le travail de l'humain.
-- C'est une version réduite, réécrite pour être lue. Mon système réel est privé.
+- Le gardien vérifie qu'une preuve **existe**, pas qu'elle est **bonne**. Ce jugement reste le mien.
+- C'est une version réduite, faite pour être lue. Mon système réel est privé.
 
 ## Qui a fait quoi
 
-J'ai défini la méthode, les règles et les limites. Le code est écrit avec mes agents IA, puis testé et validé.
+**Moi :** le besoin, la méthode, les règles, les limites et la validation.
+**Mes agents IA :** l'écriture du code, sous ma direction.
 
 Tests : `python3 -m unittest discover -s tests`
 
-Cyril Detout, concepteur d'outils IA et d'automatisations.
+## Documentation
+
+| Document | Pour quoi faire |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Comprendre comment c'est construit |
+| [Décisions](docs/DECISIONS.md) | Savoir pourquoi c'est fait ainsi |
+
+[Portfolio](https://portfolio.cissouhub.cloud/technique/) · [Voir aussi : lecteur de dossier](https://github.com/Cyril-Detout/lecteur-de-dossier)
